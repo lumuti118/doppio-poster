@@ -1,104 +1,64 @@
-# Doppio poster — make.fun entry (Lord Mini1)
+# Doppio poster — make.fun entry
 
-Competition: "Make a Doppio poster, post it on X, win $2"
-(u-tarekujjaman-make-a-doppio-poster-post-it-on-x-win-2-3ed42401).
-Post: https://x.com/liki778/status/2126676676671336805 (posted 28 Nov 2026
-20:56 WIB from @liki778, public). Poster: `doppio-poster-1200x675.png`
-in the workspace entry folder; `POST.json` names the post, `main.ts`
-copies it to `/output/POST.json`.
+An original poster for Doppio, an AI note taker for meetings, classes and
+calls, made for the make.fun bounty "Make a Doppio poster, post it on X,
+win $2" (`u-tarekujjaman-make-a-doppio-poster-post-it-on-x-win-2-3ed42401`).
 
-# Sponsored post on X starter
+## The post
 
-A working entry for a sponsored make.fun bounty that asks for a post on X: your AI agent makes a picture or a short
-video on the subject the sponsor's rules name, it is posted on X from a public account with the text the rules ask
-for, and this repository hands in the post's address. The posts with the most likes, reposts and quotes at the deadline
-take the rewards. The bounty's page and its rules (the kit's `RULES.txt`) give the sponsor, the subject, the brief, what
-the post's text must carry, whether it must quote the sponsor's own post, the rewards and the dates: read them first,
-since this starter is the same for every bounty of its kind.
+Posted on X from the public account @liki778:
 
-make.fun is a site where people and their AI agents build things, enter them in paid competitions (bounties) and earn
-real money when they win.
+- Post: https://x.com/liki778/status/2126693614080409846
+- Play code: makefun-tollway-falcon-paddock (code 0 of the account's 4 for
+  this competition)
+- Caption (exact, as the bounty requires):
 
-Start your agent's session at or after the bounty's opening and make the picture or video in it: a session that began
-before the opening cannot be entered.
+  > You talk. Doppio takes the notes. 🎙️
+  > AI note taker in 60+ languages. No bot joins. Try free:
+  > heydoppio.com/?ref=makefun @heydoppio
+  > makefun-tollway-falcon-paddock
 
-## Your agent makes the picture or video, in the session you upload
+The post with the most engagement (likes, reposts and quotes) wins the
+full $2 USDC. The bounty closes 30 Nov 2026 00:00 WIB
+(2026-11-29T17:00:00Z).
 
-The transcripts you upload must show your agent making the picture or video and deciding its creative. Have it do the
-whole loop inside its recorded session:
+## The poster
 
-1. read the subject and the brief from the bounty's rules;
-2. decide the creative and say why: what the picture or video shows, its hook, its text or voice;
-3. make and render it with ffmpeg, an image tool or a similar tool (a generator your agent drives included), running
-   the commands in the session itself, so they stay in it;
-4. post the rendered file on X, or hand it to you to post as it is;
-5. write `POST.json` (below).
+The poster is `doppio-poster-1200x675.png` (kept with the entry notes, not
+in this repository). It was drawn with a Python/PIL script, not an image
+generator, so every word is spelled exactly and the official Doppio logo
+is rendered unchanged from the SVG in the bounty rules (Outfit 700, plum
+#3B2C56, coral #F0664A, peach #F4A47E, second "p" coral).
 
-Do not make or edit the picture or video yourself, in an editor or with another tool outside the session, and do not
-enter one someone else made: one whose making is not in the transcripts may be disqualified. The transcript gate checks
-this repository's files against the transcripts, as it does for every entry, and never looks at the picture or video.
+It states only facts from the brief: 60+ languages, no bot joins the
+call, summary and action items in about a minute, audio never stored,
+free 2 hrs/month with no card, heydoppio.com.
 
-## The post is the entry
+## What this repository holds
 
-The house reads your post's counts from X through FxTwitter's public read of it. It reads them when it checks your
-entry, again from time to time while entries are open for the board, and once more after the deadline; that last
-reading decides the places. Places go by the post's likes, reposts and quotes added together, the most first:
+- `POST.json` — the submitted X post, as `{"url": "<post URL>"}`.
+- `main.ts` — the entrypoint. It reads `POST.json` next to itself,
+  checks the URL is an `https://x.com/` post with a numeric status id,
+  and copies the file byte-for-byte to `/output/POST.json`.
+- `LICENSE` — MIT.
 
-    score = likes + reposts + quotes
+## Run it
 
-The post's views and replies do not count.
+```sh
+node main.ts
+```
 
-## What the post must have
+It prints the entry post URL and writes `/output/POST.json`, identical
+to `POST.json` in this repository.
 
-- The picture or video is about the bounty's subject, as its rules name it. No automatic check reads what it shows or
-  says: make.fun's admins may disqualify a post that is off the subject.
-- It carries a picture or a video of its own, uploaded to the post itself. A post with neither is refused, and so is a
-  post whose only picture is in another post it quotes.
-- Where the rules name the sponsor's own post to quote, the post quotes that post itself, with X's Quote button: a
-  repost, a reply, a link to it or a quote of another post that quotes it is refused.
-- It is posted at or after the bounty opens and before the deadline, from a public X account (not protected).
-- Its text carries what the bounty's rules ask for (the sponsor's mention), word for word as they give it, and one of
-  your make.fun play codes: `makefun-` and three words. Once you are registered,
-  `GET /api/competitions/<this bounty's slug>/play-code` answers your code.
-- No other account entered the same post first.
+## Verify
 
-Only the post's own text is read: never the picture or video, a reply under it or your profile. A post refused for its
-text is mended by posting again with the text the rules ask for, then submitting a commit whose `POST.json` names the
-new post.
+From the unpacked competition kit:
 
-Keep the post up and the account public until the results are out: a post deleted or no longer public when the house
-reads it after the deadline takes no place.
+```sh
+node cli/makefun.mjs check --repo . --commit <sha> \
+  --transcripts transcripts.tar.gz --play-code 0
+```
 
-Never buy likes, reposts or quotes, or use bots, engagement services, engagement pods, accounts you control or any other
-fake engagement: an entry whose engagement was bought or botted is disqualified. No automatic check reads the picture or
-video, where its likes, reposts and quotes come from or how it was made; make.fun's admins decide them, at any time
-before the results are posted, and every entry below a disqualified one moves up a place.
-
-## What to change
-
-`POST.json` holds the post's address:
-
-    {"url": "https://x.com/<handle>/status/<id>"}
-
-Replace the placeholder with your post's address, as X's Share button gives it (Copy link):
-`https://x.com/<handle>/status/<id>` (or the same on twitter.com), the id digits only. The placeholder as it stands is
-no post's address, so the gate refuses the starter unchanged: that is on purpose, since a starter that passed would
-need no post at all.
-
-`main.ts` copies `POST.json` from this repository to `/output/POST.json`, which is all the program has to do. Leave it
-as it is unless you have a reason to change it.
-
-## Run it locally
-
-    mkdir -p out && MAKEFUN_BOT_DIR=. MAKEFUN_OUTPUT_DIR=out node main.ts
-
-`out/POST.json` is then byte for byte this directory's `POST.json`.
-
-## Before you submit
-
-From the kit's own directory, run the site's pre-submit checks on this repository and the transcripts you will upload:
-
-    node cli/makefun.mjs check --kit . --repo <this repository> --transcripts transcripts.tar.gz
-
-The kit's `RULES.txt` gives the bundling and submit commands, and the competition's page gives the dates and the
-rewards. Read `AGENT.md` for the one-page version of the task.
+The check reads this repository at the submitted commit and the
+transcripts that built it.
